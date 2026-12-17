@@ -1,9 +1,9 @@
 /**
- * Spotify の操作（再生/一時停止、次の曲、前の曲）の取り決め。ページ側と content script 側で共用する（型と定数のみ）。
+ * サイトの再生の操作（再生/一時停止、次の曲、前の曲）の取り決め。ページ側と content script 側で共用する（型と定数のみ）。
  *
- * Spotify はメディアキーや OS の再生表示のために、Media Session に操作の処理を登録している。
+ * サイトはメディアキーや OS の再生表示のために、Media Session に操作の処理を登録している。
  * ページと同じ実行環境で動くスクリプト（mediactl-main.ts）がその登録を受け取っておき、
- * 拡張からの指示で同じ処理を呼ぶ。Spotify の DOM は読み書きしない。
+ * 拡張からの指示で同じ処理を呼ぶ。サイトの DOM は読み書きしない。
  */
 
 /** 拡張から呼べる操作（Media Session の操作名） */
@@ -17,7 +17,7 @@ export const EVENT_ACTIONS = "spct:mediactl-actions";
 /** content script → ページ: 一覧を送り直してほしい */
 export const EVENT_QUERY = "spct:mediactl-query";
 
-/** メーターの窓 → content script。stop は Spotify の一時停止を呼ぶ */
+/** メーターの窓 → content script。stop はサイトの一時停止を呼ぶ */
 export interface ControlRequest {
   type: "spct-control";
   command: ControlCommand;
@@ -62,7 +62,7 @@ export function offersEnable(actions: readonly string[], state: { settled: boole
 }
 
 /**
- * 再生中かどうか。Spotify が Media Session に再生状態を報告していればそれを使い、
+ * 再生中かどうか。サイトが Media Session に再生状態を報告していればそれを使い、
  * 報告していなければ（"none"）、実際に音が出ているか（メーターが計測しているタブの音）で決める
  */
 export function resolvePlaying(state: string, audible: boolean): boolean {

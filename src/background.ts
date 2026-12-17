@@ -27,8 +27,8 @@ function pageRules(): chrome.events.Rule[] {
 
 /**
  * 曲の情報を読むスクリプトと、操作の処理を受け取るページ側のスクリプトを、アイコンを押したタブにだけ入れる
- * （activeTab で、そのタブへの一時的な許可が出ている間だけできる）。open.spotify.com には最初から入っているが、
- * 拡張を入れる前から開いていたタブのために、そこでも入れる（2 回目は何もしない）
+ * （activeTab で、そのタブへの一時的な許可が出ている間だけできる）。どのサイトでも同じ扱い。
+ * すでに入っているタブでは何もしない
  */
 async function injectNowPlaying(tabId: number): Promise<void> {
   try {

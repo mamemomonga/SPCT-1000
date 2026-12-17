@@ -1,7 +1,7 @@
 /**
  * FL 管の領域の「再生中の曲」の表示と、下のパネルの再生・停止・前・次のボタン。
  * content script から届く曲の情報を、ドットマトリクス風の書体で出す。
- * 曲の情報は表示に使うだけで、保存も送信もしない。アートワークは Spotify の画像の URL をそのまま読み込む
+ * 曲の情報は表示に使うだけで、保存も送信もしない。アートワークはサイトが渡している画像の URL をそのまま読み込む
  * （画像を受け取る通信だけが起きる）。
  */
 import type { NowPlaying, NowPlayingMessage, NowPlayingRequest } from "./nowplaying";
@@ -44,7 +44,7 @@ export class NowPlayingView {
   private hint: MessageKey = "np.hint";
 
   /**
-   * @param audible 計測しているタブの音が、今出ているか。Spotify が再生状態を報告しないときに使う
+   * @param audible 計測しているタブの音が、今出ているか。サイトが再生状態を報告しないときに使う
    */
   constructor(
     private readonly tabId: number | null,
@@ -102,7 +102,7 @@ export class NowPlayingView {
     }
   }
 
-  /** Spotify を操作する（メディアキーと同じ処理を呼ぶ。停止は一時停止） */
+  /** サイトの再生を操作する（メディアキーと同じ処理を呼ぶ。停止は一時停止） */
   private async control(command: ControlCommand): Promise<void> {
     if (this.tabId === null) return;
     try {
@@ -132,7 +132,7 @@ export class NowPlayingView {
     this.el.enable.hidden = this.tabId === null || !offersEnable(this.actions, this.enableState);
   }
 
-  /** 今、再生中か（Spotify の報告、なければ音の有無） */
+  /** 今、再生中か（サイトの報告、なければ音の有無） */
   private playing(): boolean {
     return this.info ? resolvePlaying(this.info.state, this.audible()) : false;
   }

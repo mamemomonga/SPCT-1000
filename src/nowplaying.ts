@@ -1,8 +1,8 @@
 /**
  * 再生中の曲の情報（純粋関数と型）。content script とメーターの窓で共用する。
  *
- * Spotify がブラウザ標準の Media Session（OS の再生表示やメディアキーのための仕組み）に渡している
- * 曲名・アーティスト・アルバム・アートワークの URL を読む。Spotify の画面の要素（DOM）は読まない。
+ * サイトがブラウザ標準の Media Session（OS の再生表示やメディアキーのための仕組み）に渡している
+ * 曲名・アーティスト・アルバム・アートワークの URL を読む。サイトの画面の要素（DOM）は読まない。
  */
 
 export interface NowPlaying {
@@ -11,7 +11,7 @@ export interface NowPlaying {
   album: string;
   /** アートワークの URL（https のみ。開発ビルドではテストページの URL も可）。なければ null */
   artworkUrl: string | null;
-  /** Media Session の再生状態。Spotify が報告していなければ "none" */
+  /** Media Session の再生状態。サイトが報告していなければ "none" */
   state: PlaybackState;
 }
 
@@ -21,7 +21,7 @@ export type PlaybackState = "playing" | "paused" | "none";
 export interface NowPlayingMessage {
   type: "spct-nowplaying";
   info: NowPlaying | null;
-  /** Spotify が登録している操作（再生、一時停止、次の曲、前の曲のうち） */
+  /** サイトが登録している操作（再生、一時停止、次の曲、前の曲のうち） */
   actions: string[];
 }
 

@@ -1,6 +1,6 @@
 /**
  * content script: Media Session の曲の情報を、変わったときに拡張へ送る。
- * open.spotify.com には最初から入れ、ほかのサイトには利用者が拡張のアイコンを押したタブにだけ入れる。
+ * 利用者が拡張のアイコンを押したタブにだけ入れる。
  * サイトの画面の要素（DOM）は読み書きしない。曲の情報は拡張の中でだけ使い、外へは送らない。
  *
  * content script は ES モジュールとして読み込まれないので、出力に import が残らないようにする。
@@ -18,7 +18,7 @@ if (!(LOADED in globalThis)) {
   const EXTRA = __DEV__ ? (u: URL) => u.protocol === "http:" && u.hostname === "localhost" : undefined;
   /**
    * アートワークは、サイトが Media Session に渡している画像の URL（https のみ）を、メーターの窓がそのまま読み込む。
-   * 画像を受け取るだけで、こちらからは何も送らない（リファラーも送らない）。2026-12-16 に、Spotify 以外のサイトにも広げることで合意
+   * 画像を受け取るだけで、こちらからは何も送らない（リファラーも送らない）
    */
   function read(): NowPlaying | null {
     const ms = navigator.mediaSession;

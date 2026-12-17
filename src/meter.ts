@@ -140,7 +140,7 @@ async function loadFont(): Promise<void> {
 }
 
 // ---- 再生中の曲 ----
-/** 直近この秒数に音があれば「音が出ている」とみなす（Spotify が再生状態を報告しないときの判断） */
+/** 直近この秒数に音があれば「音が出ている」とみなす（サイトが再生状態を報告しないときの判断） */
 const AUDIBLE_SEC = 1;
 let nowPlaying: NowPlayingView | null = null;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COMMAND_ACTION, availableControls, isControlAction, resolvePlaying, offersEnable } from "./mediactl";
 
-describe("Spotify の操作", () => {
+describe("サイトの再生の操作", () => {
   it("呼べるのは再生、一時停止、次の曲、前の曲だけ", () => {
     for (const a of ["play", "pause", "nexttrack", "previoustrack"]) expect(isControlAction(a)).toBe(true);
     for (const a of ["seekto", "stop", "skipad", "", null, 1]) expect(isControlAction(a)).toBe(false);

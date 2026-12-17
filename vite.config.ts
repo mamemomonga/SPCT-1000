@@ -19,23 +19,9 @@ function manifest(dev: boolean): Plugin {
         default_locale: "en",
         description: "__MSG_extDescription__",
         minimum_chrome_version: "116",
-        // scripting: アイコンを押したタブにだけ、曲の情報を読むスクリプトを入れるため（activeTab の範囲でだけ動く）
+        // scripting: アイコンを押したタブにだけ、曲の情報を読むスクリプトと、操作の処理を受け取るページ側のスクリプトを
+        // 入れるため（activeTab の範囲でだけ動く）。どのサイトにも、最初から入れるスクリプト（content_scripts）はない
         permissions: ["tabCapture", "activeTab", "declarativeContent", "scripting"],
-        // 再生中の曲の情報（Media Session）を読む content script と、操作の処理を受け取るページ側のスクリプト。
-        // どちらも open.spotify.com だけに入れる
-        content_scripts: [
-          {
-            matches: dev ? ["https://open.spotify.com/*", "http://localhost/*"] : ["https://open.spotify.com/*"],
-            js: ["mediactl-main.js"],
-            run_at: "document_start",
-            world: "MAIN",
-          },
-          {
-            matches: dev ? ["https://open.spotify.com/*", "http://localhost/*"] : ["https://open.spotify.com/*"],
-            js: ["nowplaying-content.js"],
-            run_at: "document_idle",
-          },
-        ],
         background: { service_worker: "background.js", type: "module" },
         // カセットテープのアイコン（元の絵は src/icons/*.svg。16 と 32 は小さい表示用に描き分けている）
         icons: { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },

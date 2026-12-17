@@ -83,7 +83,7 @@ toggle.addEventListener("click", () => void (ctx ? stop() : start()).then(applyS
 document.querySelectorAll<HTMLInputElement>('input[name="song"], #noState').forEach((el) => el.addEventListener("change", applySong));
 applySong();
 
-// メディアキーなどからの操作（Spotify と同じく Media Session に登録する）。拡張の操作ボタンの確認用
+// メディアキーなどからの操作（音楽サイトと同じく Media Session に登録する）。拡張の操作ボタンの確認用
 const songRadios = () => [...document.querySelectorAll<HTMLInputElement>('input[name="song"]')];
 function stepSong(dir: 1 | -1): void {
   const list = songRadios();
