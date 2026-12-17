@@ -225,3 +225,11 @@ body {
 .debug[hidden] { display: none; }
 .debug dt { color: #6f7f7b; }
 .debug dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- ハイコントラスト（強制カラーモード） ----
+ * このアプリはデッキの見た目そのものがデザインなので、強制カラーで
+ * システム色に置き換えると、かえって読めなくなる（実機確認で判明:
+ * 置き換え対象外の canvas メーターと色がちぐはぐになり、状態表示も
+ * テーマの色によっては沈んで見える）。色の置き換えを無効にして、
+ * ハイコントラストでも通常の表示を保つ。 */
+body { forced-color-adjust: none; }
