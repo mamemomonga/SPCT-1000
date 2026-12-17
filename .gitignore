@@ -5,3 +5,4 @@ dist-dev/
 .DS_Store
 CLAUDE.md
 *.ai
+store/
