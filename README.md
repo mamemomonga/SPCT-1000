@@ -6,9 +6,11 @@
 
 ## ダウンロードとインストール
 
-すぐに使いたい方は、[最新版のリリースページ](https://github.com/mamemomonga/SPCT-1000/releases/latest)からビルド済みのzipをダウンロードしてください。インストール、使い方、更新の手順も、同じページにあります。
+**[Chromeウェブストア](https://chromewebstore.google.com/detail/mametech-spct-1000/alfbcmjakmdbibggmnnbjeelljhbofmp)からインストールできます。** 新しい版には自動で更新されます。
 
-Chromeウェブストアではまだ配布していないため、デベロッパーモードでインストールします。
+ビルド済みのzipは、[リリースページ](https://github.com/mamemomonga/SPCT-1000/releases/latest)にもあります。こちらはデベロッパーモードでインストールし、更新も手動です。
+
+zipで入れた方がストア版に移るときは、先に`chrome://extensions`で前のものを削除してから、ストア版を入れてください。2つは別の拡張として扱われるため、設定は引き継がれません。
 
 ここから下は、自分でビルドする方と、詳しい仕様を知りたい方向けの説明です。
 
